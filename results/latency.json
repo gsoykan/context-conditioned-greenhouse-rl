@@ -1,0 +1,49 @@
+{
+ "conditioned_policy": {
+  "control_median_ms": 0.10233302600681782,
+  "control_p95_ms": 0.11883354745805264,
+  "env_step_median_ms": 0.08145812898874283,
+  "n": 290
+ },
+ "estimated_policy": {
+  "control_median_ms": 0.11064577847719193,
+  "control_p95_ms": 0.14109381008893251,
+  "env_step_median_ms": 0.4137291107326746,
+  "n": 290,
+  "estimator_overhead_median_ms": 0.33227098174393177,
+  "decision_median_ms": 0.4429167602211237
+ },
+ "nominal_mpc": {
+  "control_median_ms": 28.868063120171428,
+  "control_p95_ms": 35.76845198404044,
+  "env_step_median_ms": 0.09410385973751545,
+  "n": 90
+ },
+ "matched_mpc": {
+  "control_median_ms": 29.628249816596508,
+  "control_p95_ms": 34.947384730912745,
+  "env_step_median_ms": 0.09249988943338394,
+  "n": 90
+ },
+ "estimated_mpc": {
+  "control_median_ms": 30.689188046380877,
+  "control_p95_ms": 36.71531639993191,
+  "env_step_median_ms": 0.10418752208352089,
+  "n": 90
+ },
+ "scenario_mpc": {
+  "control_median_ms": 177.76645836420357,
+  "control_p95_ms": 203.45100169070065,
+  "env_step_median_ms": 0.1640415284782648,
+  "n": 90
+ },
+ "hardware": {
+  "cpu": "Apple M2 Max",
+  "machine": "arm64",
+  "torch": "2.14.0",
+  "torch_threads": 1,
+  "season": "knmi_344_2010",
+  "value": 6.260526315789473,
+  "note": "single thread; per-step wall time of controller.control from observation to action"
+ }
+}

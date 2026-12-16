@@ -1,0 +1,39 @@
+# Screen evaluation (paper: Table 2, third row; design in Section 3.4 and Appendix C, results in
+# Section 4.3).
+#
+# Four screens predict, before any training, for which coefficients conditioning raises return
+# (`ccgrl screen`, ccgrl.screens). The prediction is then checked against the realised
+# conditioned-minus-blind gap of per-season policies at the training values of all seven
+# coefficients.
+title: Screen evaluation
+question: For which coefficients does conditioning raise return?
+
+coefficients:                    # name, and the convention of its nominal value where it has two
+  - {name: heat_transfer_cover}
+  - {name: rad_heat_load}
+  - {name: leak, convention: benchmark}
+  - {name: cap_co2}
+  - {name: cap_heat}
+  - {name: cap_heat_vent}
+  - {name: cap_vapor}
+policies: [blind, conditioned]
+roles: [validation, test]        # the validation-year gaps set the threshold below
+evaluation_sets: [in_distribution]
+
+screens:
+  # A ten-day window of the 2014 weather measured at the Bleiswijk greenhouse, shipped with
+  # lettuce-greenhouse-gym: independent of the KNMI years the policies train and test on.
+  weather: {source: bleiswijk_2014, start_day: 39.0, days: 10.0}
+  perturbation: 0.2              # the coefficient at (1 -/+ 0.2) times its nominal value
+  horizon: 6                     # MPC horizon of the control shift and the mismatch loss (3 h)
+  representative_states: 8       # snapshots along a grower-heuristic season on the nominal plant
+  rollout_steps: 12              # decision regret: constant controls held for 6 h
+  candidate_levels: [0.0, 0.25, 0.5, 0.75, 1.0]   # per actuator, as fractions of its range
+  fixed_control: [0.6, 3.75, 75.0]                # profit sensitivity: every actuator mid-range
+  # The screening rule: conditioning is predicted to raise return when the controller-mismatch loss
+  # is at least this many units of return per ten days.
+  threshold: 0.05
+
+# The coefficients whose realised validation-year gaps set the threshold; the other three were
+# screened, and their gains predicted, before their policies were trained.
+threshold_set_on: [heat_transfer_cover, rad_heat_load, leak, cap_co2]

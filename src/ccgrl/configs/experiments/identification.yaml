@@ -1,0 +1,29 @@
+# Identification (paper: Table 2, fourth row; design in Section 3.5, results in Section 4.4).
+#
+# The conditioned per-season policy receives an online estimate of its coefficient in place of the
+# true value (ccgrl.estimation); the plant keeps the true value and nothing is retrained. The blind
+# and conditioned policies run on the same seasons, so that every comparison is paired.
+title: Identification
+question: Does an online estimate keep the gain that the true value gives?
+
+# The coefficients, their estimation windows in control steps of 30 min, and the sets of values they
+# are evaluated on. The cover coefficient multiplies the indoor-outdoor temperature difference,
+# present at every hour: 12 h, with 6 h as a shorter alternative. The radiative heat load multiplies
+# solar radiation: 24 h, a window that always holds daylight, with 12 h as a negative control; it is
+# evaluated at its training values.
+estimation:
+  - coefficient: heat_transfer_cover
+    windows: [24, 12]
+    evaluation_sets: [in_distribution, interpolation, lower_tail, upper_tail]
+  - coefficient: rad_heat_load
+    windows: [48, 24]
+    evaluation_sets: [in_distribution]
+
+# Every window with clean measurements and with Gaussian noise on the indoor temperature, in degC.
+# The noise enters only what the estimator reads, not the plant or the policy's observation.
+sensor_noise:
+  - {}
+  - {indoor_temp: 0.1}
+
+policies: [blind, conditioned]
+roles: [test]                    # weather years evaluated; validation years select checkpoints

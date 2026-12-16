@@ -1,0 +1,42 @@
+# How every policy is trained and how its checkpoint is selected (Sections 3.3 and 3.6 of the paper).
+#
+# All trained policies share this configuration; the experiments differ only in which coefficients
+# vary, how they vary and what the policy receives (ccgrl/configs/experiments/).
+
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+
+# Soft actor-critic with the learning configuration of lettuce-greenhouse-gym's benchmark
+# (examples/benchmark_sac.yaml of that package).
+algorithm: sac
+total_timesteps: 192000          # 100 seasons of 40 days at the 30-min control step
+checkpoint_every: 19200          # ten checkpoints; with the final model, eleven candidates
+n_envs: 1
+normalize_obs: true              # running mean and variance of the observation, saved with the model
+action_noise_sigma: 0.05         # Gaussian exploration noise on the scaled action
+algo_kwargs:
+  learning_rate: lin_5e-3        # linear decay from 5e-3 to zero
+  buffer_size: 100000
+  learning_starts: 17460
+  batch_size: 1024
+  tau: 0.005
+  gamma: 0.95
+  ent_coef: auto
+  train_freq: 1
+  gradient_steps: 1
+  policy_kwargs:
+    net_arch: {pi: [128, 128], qf: [128, 128]}
+    activation_fn: relu
+
+# The environment settings that differ from the package's defaults: the benchmark observation's
+# step-index time encoding and a 6.5-h weather forecast (13 steps).
+env:
+  timestep_encoding: index
+  weather_window: 13
+
+# Checkpoint selection: every candidate is scored by its mean return on the validation years, never
+# on the test years. Under the per-season regime the scoring seasons fix the coefficients at the
+# first, middle and last training value (all coefficients at the same position); under the per-step
+# regime they redraw them from the training values with these episode seeds, which no reported
+# evaluation uses.
+selection:
+  per_step_episode_seeds: [100, 101]

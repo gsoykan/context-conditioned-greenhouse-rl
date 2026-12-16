@@ -1,0 +1,18 @@
+# Conditioned versus inferred context (paper: Table 2, second row; design in Section 3.7, results in
+# Section 4.2).
+#
+# Per-season policies of the cover heat-transfer coefficient that receive nothing (blind), the
+# coefficient (conditioned) or their last six hours of observations (history), evaluated at the
+# training values, between them and beyond the training range on either side. The model-based
+# references run on the same plants and weather.
+title: Conditioned versus inferred context
+question: Can six hours of observations replace the coefficient, also beyond the training range?
+
+coefficient: heat_transfer_cover
+policies: [blind, history, conditioned]
+roles: [test]                    # weather years evaluated; validation years select checkpoints
+evaluation_sets: [in_distribution, interpolation, lower_tail, upper_tail]
+
+# Reference controllers (ccgrl.controllers) at every evaluation value.
+references: [nominal_mpc, matched_mpc, scenario_mpc]
+horizon: 12                      # MPC planning horizon in control steps (6 h)

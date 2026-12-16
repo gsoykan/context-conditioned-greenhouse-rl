@@ -1,0 +1,9 @@
+context-conditioned-greenhouse-rl
+Copyright 2026 Gürkan Soykan, Wageningen University & Research
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The experiments use hourly weather observations of the Royal Netherlands Meteorological Institute
+(KNMI), station 344 (Rotterdam), 2001-2010, published under the Creative Commons Attribution 4.0
+licence (CC BY 4.0). Source: KNMI, https://www.knmi.nl. The released data archive redistributes these
+observations, converted to the simulator's input format, under the same licence.

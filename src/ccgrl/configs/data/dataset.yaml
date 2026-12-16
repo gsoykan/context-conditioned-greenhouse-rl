@@ -1,0 +1,22 @@
+# The released dataset on 4TU.ResearchData: the evaluation records, the trained policies and the
+# weather. `ccgrl data download` fetches the archives of this version of the dataset, checks each
+# against its SHA-256 below and unpacks it; `ccgrl data unpack` does the same for archives
+# downloaded by hand from the dataset's page.
+doi: 10.4121/2b2a6761-2073-4593-a45b-c30995a74487
+version: 1                       # the version whose archives are listed below
+archives:
+  records:                       # records/<experiment>.<role>.jsonl.gz and screens.json
+    file: records.zip
+    sha256: 46b34cde3d75cde8ae1c6e61893ee6e0df4c065bead6e78971741e2872ca1297
+    size: 4216123
+    into: runs
+  policies:                      # policies/<run>/: the selected checkpoint of every trained run
+    file: policies.zip
+    sha256: 8b87f5eeff2551811794bf145f52778230e30b3b60255ce15aafd2559b1118e9
+    size: 306405995
+    into: runs
+  weather:                       # weather/knmi_344_<year>.csv, as the paper's experiments read them
+    file: weather.zip
+    sha256: 7982b3fe7ae609ad359375a73de332415fa28657038b96d3ecefc10ffc28614c
+    size: 10264878
+    into: data

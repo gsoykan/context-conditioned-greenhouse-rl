@@ -1,0 +1,25 @@
+# Two coefficients (paper: Table 2, sixth row; design in Section 3.7, results in Section 4.6).
+#
+# The cover heat-transfer coefficient and the radiative heat load vary together, each drawn per
+# season from its training values. Four policies receive neither, one or both values; the one that
+# receives both is also given their joint online estimate instead.
+title: Two coefficients
+question: Do the gains of two coefficients add, and does a joint estimate keep them?
+
+coefficients: [heat_transfer_cover, rad_heat_load]
+receives:                        # the coefficients whose values each policy receives
+  - []
+  - [heat_transfer_cover]
+  - [rad_heat_load]
+  - [heat_transfer_cover, rad_heat_load]
+roles: [test]                    # weather years evaluated; validation years select checkpoints
+
+# Seasons on every second training value of each coefficient, all combinations: a 6 x 6 grid.
+grid_stride: 2
+
+# The joint estimate over 24 h, and over 12 h as a negative control; each with clean and noisy
+# indoor temperature.
+windows: [48, 24]
+sensor_noise:
+  - {}
+  - {indoor_temp: 0.1}

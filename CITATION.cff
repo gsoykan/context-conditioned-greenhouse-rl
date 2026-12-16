@@ -1,0 +1,73 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below, and the dataset when you use the released records or policies."
+type: software
+title: "context-conditioned-greenhouse-rl: code for the paper 'Context-conditioned reinforcement learning for greenhouse climate control: When does conditioning on physical coefficients help?'"
+authors:
+  - family-names: "Soykan"
+    given-names: "Gürkan"
+    affiliation: "Wageningen University & Research"
+    orcid: "https://orcid.org/0000-0002-8695-7860"
+abstract: >-
+  Code, configurations and results for the paper "Context-conditioned reinforcement learning for
+  greenhouse climate control: When does conditioning on physical coefficients help?". Greenhouses
+  differ in physical coefficients that stay nearly constant within a season, such as the
+  heat-transfer coefficient of the cover. The paper asks for which coefficients a reinforcement
+  learning policy gains from receiving the coefficient's value as part of its observation, whether
+  the gain depends on how the coefficient varies during training, and whether an online estimate
+  can supply the value. This software reproduces every number, table and figure of the paper, at
+  three depths: from the released evaluation records, by re-evaluating the released policies, or by
+  retraining from the same configurations and seeds.
+version: 1.0.0
+date-released: "2026-12-16"
+license: Apache-2.0
+repository-code: "https://github.com/gsoykan/context-conditioned-greenhouse-rl"
+url: "https://github.com/gsoykan/context-conditioned-greenhouse-rl"
+keywords:
+  - greenhouse
+  - reinforcement-learning
+  - climate-control
+  - contextual-reinforcement-learning
+  - model-predictive-control
+  - parameter-estimation
+preferred-citation:
+  type: article
+  title: "Context-conditioned reinforcement learning for greenhouse climate control: When does conditioning on physical coefficients help?"
+  status: in-preparation
+  authors:
+    - family-names: "Soykan"
+      given-names: "Gürkan"
+      affiliation: "Wageningen University & Research"
+      orcid: "https://orcid.org/0000-0002-8695-7860"
+    - family-names: "Babur"
+      given-names: "Önder"
+      affiliation: "Wageningen University & Research; Eindhoven University of Technology"
+    - family-names: "Liu"
+      given-names: "Qingzhi"
+      affiliation: "Wageningen University & Research"
+    - family-names: "Tekinerdogan"
+      given-names: "Bedir"
+      affiliation: "Wageningen University & Research"
+references:
+  - type: data
+    title: "Data and Model Checkpoints from: Context-conditioned reinforcement learning for greenhouse climate control: When does conditioning on physical coefficients help?"
+    authors:
+      - family-names: "Soykan"
+        given-names: "Gürkan"
+        orcid: "https://orcid.org/0000-0002-8695-7860"
+      - family-names: "Babur"
+        given-names: "Önder"
+      - family-names: "Liu"
+        given-names: "Qingzhi"
+      - family-names: "Tekinerdogan"
+        given-names: "Bedir"
+    publisher:
+      name: "4TU.ResearchData"
+    doi: "10.4121/2b2a6761-2073-4593-a45b-c30995a74487"
+    license: CC-BY-4.0
+  - type: software
+    title: "lettuce-greenhouse-gym: a Gymnasium environment for the van Henten lettuce greenhouse model"
+    authors:
+      - family-names: "Soykan"
+        given-names: "Gürkan"
+    version: 0.1.3
+    doi: "10.5281/zenodo.22675147"

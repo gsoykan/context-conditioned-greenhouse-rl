@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"  # weekly (Mon 06:00 UTC): the locked stack must keep installing
+
+# The dependencies are pinned for replication (pyproject.toml and uv.lock), so there is no
+# lowest-versions job: the repository supports the versions that produced the paper's results.
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v8.3.2
+        with:
+          version: "latest"
+      - run: uv sync --locked
+      - run: uv run ruff check src/ tests/
+      - run: uv run ruff format --check src/ tests/
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v8.3.2
+        with:
+          version: "latest"
+      - run: uv sync --locked
+      - run: uv run mypy
+
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS is the platform the paper's runs were made on; Linux is the common one elsewhere
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v8.3.2
+        with:
+          version: "latest"
+      - run: uv python install ${{ matrix.python-version }}
+      - run: uv sync --locked --python ${{ matrix.python-version }}
+      - run: uv run pytest -v
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v8.3.2
+        with:
+          version: "latest"
+      - run: uv build
+      # the configurations are package data: an installed copy must find them
+      - run: unzip -l dist/*.whl | grep -c -E "ccgrl/configs/(protocol/(contexts|weather|analysis|training)|experiments/(regime|inferred_context|screen|identification|policy_vs_mpc|two_coefficients))\.yaml|ccgrl/configs/data/(weather\.sha256|dataset\.yaml)" | grep -x 12
+      - run: unzip -l dist/*.whl | grep -E "licenses/(LICENSE|NOTICE)"

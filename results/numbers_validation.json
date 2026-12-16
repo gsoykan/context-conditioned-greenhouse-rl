@@ -1,0 +1,191 @@
+{
+ "role": "validation",
+ "sources": [
+  "knmi_344_2007",
+  "knmi_344_2008"
+ ],
+ "equivalence_margin": {
+  "profit": 0.10555323798830968
+ },
+ "screen": {
+  "rows": [
+   {
+    "coefficient": "heat_transfer_cover",
+    "convention": null,
+    "n": 10,
+    "return": {
+     "mean": 0.3182123874847278,
+     "lo": 0.22964047540368562,
+     "hi": 0.40678429956577
+    },
+    "profit": {
+     "mean": 0.28284520838798083,
+     "lo": 0.1259053770997153,
+     "hi": 0.4397850396762464
+    },
+    "screens": {
+     "profit_sensitivity": -0.010477423001951333,
+     "control_shift": 0.009897799168792066,
+     "mismatch_loss": 0.2653715175238614,
+     "decision_regret": 0.001691191225588119
+    },
+    "predicted_gain": true,
+    "realised_gain": true,
+    "match": true
+   },
+   {
+    "coefficient": "rad_heat_load",
+    "convention": null,
+    "n": 10,
+    "return": {
+     "mean": 0.14191056790319312,
+     "lo": 0.023320414641757922,
+     "hi": 0.2605007211646283
+    },
+    "profit": {
+     "mean": 0.13667540247190008,
+     "lo": 0.062026412291487545,
+     "hi": 0.21132439265231262
+    },
+    "screens": {
+     "profit_sensitivity": 0.008647469925448311,
+     "control_shift": 0.002077475232798313,
+     "mismatch_loss": 0.050831930990570276,
+     "decision_regret": 3.997506878701757e-05
+    },
+    "predicted_gain": true,
+    "realised_gain": true,
+    "match": true
+   },
+   {
+    "coefficient": "leak",
+    "convention": "benchmark",
+    "n": 10,
+    "return": {
+     "mean": -0.03931673808076206,
+     "lo": -0.13946818384535248,
+     "hi": 0.06083470768382835
+    },
+    "profit": {
+     "mean": -0.04001009762081616,
+     "lo": -0.15965943322386503,
+     "hi": 0.07963923798223271
+    },
+    "screens": {
+     "profit_sensitivity": -3.0290716472177048e-05,
+     "control_shift": 5.716011717750954e-05,
+     "mismatch_loss": 0.0015062525144672947,
+     "decision_regret": 0.0
+    },
+    "predicted_gain": false,
+    "realised_gain": false,
+    "match": true
+   },
+   {
+    "coefficient": "cap_co2",
+    "convention": null,
+    "n": 10,
+    "return": {
+     "mean": 0.002443331564641049,
+     "lo": -0.1406430258828248,
+     "hi": 0.1455296890121069
+    },
+    "profit": {
+     "mean": -0.10230703497115998,
+     "lo": -0.21180010961938497,
+     "hi": 0.00718603967706502
+    },
+    "screens": {
+     "profit_sensitivity": 0.0010655770437452568,
+     "control_shift": 0.003314979592566171,
+     "mismatch_loss": -2.420670908888367e-05,
+     "decision_regret": 0.00018287436515661488
+    },
+    "predicted_gain": false,
+    "realised_gain": false,
+    "match": true
+   },
+   {
+    "coefficient": "cap_heat",
+    "convention": null,
+    "n": 10,
+    "return": {
+     "mean": 0.00829192705914209,
+     "lo": -0.1440561576848893,
+     "hi": 0.16064001180317347
+    },
+    "profit": {
+     "mean": -0.0045248982883287605,
+     "lo": -0.10329165098199176,
+     "hi": 0.09424185440533424
+    },
+    "screens": {
+     "profit_sensitivity": -0.003127114094072271,
+     "control_shift": 0.005067572210348744,
+     "mismatch_loss": 0.016964774793686556,
+     "decision_regret": 0.0
+    },
+    "predicted_gain": false,
+    "realised_gain": false,
+    "match": true
+   },
+   {
+    "coefficient": "cap_heat_vent",
+    "convention": null,
+    "n": 10,
+    "return": {
+     "mean": -0.04875728938591204,
+     "lo": -0.12380626730416305,
+     "hi": 0.02629168853233898
+    },
+    "profit": {
+     "mean": -0.0017624270987624425,
+     "lo": -0.062361572062292626,
+     "hi": 0.05883671786476775
+    },
+    "screens": {
+     "profit_sensitivity": -0.008484893080601585,
+     "control_shift": 0.00029523261170665054,
+     "mismatch_loss": 0.025205876821071345,
+     "decision_regret": 0.0004791602724692756
+    },
+    "predicted_gain": false,
+    "realised_gain": false,
+    "match": true
+   },
+   {
+    "coefficient": "cap_vapor",
+    "convention": null,
+    "n": 10,
+    "return": {
+     "mean": -0.030604977837656366,
+     "lo": -0.09747609149455078,
+     "hi": 0.03626613581923804
+    },
+    "profit": {
+     "mean": 0.05042260431261516,
+     "lo": -0.04749735633539657,
+     "hi": 0.1483425649606269
+    },
+    "screens": {
+     "profit_sensitivity": 0.0,
+     "control_shift": 0.00480298159714611,
+     "mismatch_loss": 0.015174187818895186,
+     "decision_regret": 2.9815270380382673e-05
+    },
+    "predicted_gain": false,
+    "realised_gain": false,
+    "match": true
+   }
+  ],
+  "spearman": {
+   "profit_sensitivity": 0.03571428571428572,
+   "control_shift": 0.7142857142857144,
+   "mismatch_loss": 0.5357142857142858,
+   "decision_regret": 0.23424374030084538,
+   "abs_profit_sensitivity": 0.6071428571428572
+  },
+  "matches": 7,
+  "threshold": 0.05
+ }
+}

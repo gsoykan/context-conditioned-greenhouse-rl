@@ -1,0 +1,74 @@
+# The contexts: physical coefficients of the van Henten lettuce greenhouse model that differ between
+# greenhouses and stay largely fixed within a growing season.
+#
+# Each coefficient is varied on a grid of `grid_size` values between two multipliers of its nominal
+# value (`stress_multipliers`), linearly or geometrically spaced. The middle `training_fraction` of
+# the grid is the training range; its values are the training values. The evaluation sets are built
+# from the same grid (ccgrl.protocol.evaluation_sets):
+#   in_distribution  the training values
+#   interpolation    the midpoints between consecutive training values (geometric on a log grid)
+#   lower_tail       the grid values below the training range
+#   upper_tail       the grid values above the training range
+grid_size: 20
+training_fraction: 0.6
+
+coefficients:
+  heat_transfer_cover:
+    unit: W/(m2*degC)
+    nominal: 6.1                 # c_ai,ou of van Henten (1994); the package default
+    spacing: linear
+    stress_multipliers: [0.5, 1.5]
+    # Conduction through the cover plus convection on both sides, per m2 of floor. Single glass and
+    # coated or double covers differ by roughly a factor of two in measured heat loss; +-50 % brackets
+    # that spread, and the middle 60 % (about 4.3 to 7.9) is the variation the policies train on.
+
+  leak:
+    unit: m/s
+    nominal: 0.75e-5             # the benchmark's value; van Henten (1994) gives 0.75e-4
+    conventions:                 # the screen evaluates the leakage rate at both values
+      benchmark: 0.75e-5
+      original: 0.75e-4
+    spacing: log
+    stress_multipliers: [0.4, 2.5]
+    # Airtightness varies multiplicatively between greenhouses (age, vent seals, construction), so
+    # the grid is geometric: x0.4 to x2.5 spans a leaky to a tight house around either value.
+
+  rad_heat_load:
+    unit: "-"
+    nominal: 0.2                 # c_rad,q of van Henten (1994); the package default
+    spacing: linear
+    stress_multipliers: [0.5, 1.5]
+    # The fraction of incident solar radiation that becomes a sensible heat load on the air, set by
+    # cover transmissivity and shading or diffusing screens. Enters only the energy balance.
+
+  cap_co2:
+    unit: m
+    nominal: 4.1                 # c_cap,c of van Henten (1994): the mean greenhouse height
+    spacing: linear
+    stress_multipliers: [0.7, 1.6]
+    # Venlo glasshouses are roughly 3 to 6.5 m high by construction era; x0.7 to x1.6 spans that.
+    # Enters the CO2 balance as 1/cap, scaling its response time.
+
+  cap_heat:
+    unit: J/(m2*degC)
+    nominal: 3.0e4               # c_cap,q of van Henten (1994); the package default
+    spacing: linear
+    stress_multipliers: [0.5, 1.5]
+    # The lumped heat capacity of the air column and the construction that exchanges heat with it.
+    # Scales with air height and thermal mass (floors, paths, water buffers).
+
+  cap_vapor:
+    unit: m
+    nominal: 4.1                 # c_cap,h of van Henten (1994): the same mean height as cap_co2
+    spacing: linear
+    stress_multipliers: [0.7, 1.6]
+    # Geometrically the quantity behind cap_co2, entering the vapour balance instead.
+
+  cap_heat_vent:
+    unit: J/(m3*degC)
+    nominal: 1290.0              # c_cap,q,v of van Henten (1994); the package default
+    spacing: linear
+    stress_multipliers: [0.8, 1.2]
+    # Heat carried per unit of ventilated air volume (density times specific heat of air). It varies
+    # by only a few percent between greenhouses; +-20 % is a deliberate stress, included to test the
+    # screen on a coefficient it should rank as not worth conditioning on.

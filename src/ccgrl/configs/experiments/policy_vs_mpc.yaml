@@ -1,0 +1,15 @@
+# Policy versus MPC with an estimate (paper: Table 2, fifth row; design in Section 3.5, results in
+# Section 4.5).
+#
+# The estimated-parameter MPC plans with the same online estimate of the cover coefficient that the
+# estimated policy of the identification experiment receives. Its records are compared with that
+# policy and with the references of the conditioned-versus-inferred experiment, on the same seasons.
+title: Policy versus MPC with an estimate
+question: Does a policy or a model-based controller make better use of an estimate?
+
+coefficient: heat_transfer_cover
+window: 24                       # the identification experiment's window for this coefficient
+sensor_noise: {indoor_temp: 0.1} # the noise of the estimated policy it is compared with, in degC
+horizon: 12
+roles: [test]                    # weather years evaluated; validation years select checkpoints
+evaluation_sets: [in_distribution, lower_tail, upper_tail]

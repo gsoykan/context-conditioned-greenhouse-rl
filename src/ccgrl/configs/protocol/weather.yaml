@@ -1,0 +1,13 @@
+# Weather: disjoint years of one KNMI station for training, checkpoint selection and testing.
+#
+# The yearly files live under `<data dir>/<directory>/knmi_<station>_<year>.csv`, starting on
+# 1 January. `ccgrl data fetch-weather` writes them with the package's KNMI fetcher; the released
+# archive contains the same files.
+station: 344                     # Rotterdam, the Netherlands
+directory: weather
+start_day: 39.0                  # day of the year each season starts
+season_days: 40
+training_years: [2001, 2002, 2003, 2004, 2005, 2006]
+validation_years: [2007, 2008]   # checkpoint selection only, never testing
+test_years: [2009, 2010]         # reported once each experiment was fixed
+

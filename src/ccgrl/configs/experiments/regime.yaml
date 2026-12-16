@@ -1,0 +1,27 @@
+# Regime of the coefficient (paper: Table 2, first row; design in Section 3.7, results in Section 4.1).
+#
+# Policies are trained and evaluated with the coefficient fixed for each season (per_season) or
+# redrawn from the training values before every step (per_step). The cover heat-transfer
+# coefficient is the main case; the radiative heat load repeats the experiment separately.
+title: Regime
+question: Does conditioning raise return and profit, and does the regime matter?
+
+coefficients: [heat_transfer_cover, rad_heat_load]
+regimes: [per_season, per_step]
+policies: [blind, conditioned]
+
+roles: [test]                    # weather years evaluated; validation years select checkpoints
+evaluation_sets: [in_distribution]
+per_step_episode_seeds: 12       # draw sequences per weather year under the per-step regime
+
+# The crossed evaluation: policies trained per step, tested with the coefficient fixed within the
+# season, as in a greenhouse. It separates the effect of the training regime from that of the test
+# conditions.
+crossed:
+  coefficients: [heat_transfer_cover]
+  trained_under: per_step
+  evaluated_under: per_season
+
+# The coefficients whose per-season seasons also record on which side the climate left each band:
+# the hours and the mean depth below and above it (the paper's appendix on climate bands).
+band_sides: [heat_transfer_cover]

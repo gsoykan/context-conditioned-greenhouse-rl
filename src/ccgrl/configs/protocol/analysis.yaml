@@ -1,0 +1,15 @@
+# How paired differences are summarised and judged (Section 3.8 of the paper).
+#
+# Every comparison pairs two controllers on the same training seed, weather year and coefficient
+# value; the mean over a seed's seasons is one paired difference, and the training seeds give the
+# sample. A difference is summarised by its mean and its 95 % t-interval over the seeds
+# (`ccgrl.analysis.statistics`). Checkpoints are selected on the validation years only.
+
+# Equivalence in profit is judged against an absolute margin: `profit_fraction` of the mean seasonal
+# profit of the blind per-season policy of `coefficient` on the validation years, from its seasons
+# in the screen experiment. The same absolute value is applied to both weather sets. A difference
+# is equivalent when its whole interval lies within the margin, and a gain when its interval lies
+# above zero and its mean exceeds the margin. Return and the climate-band outcomes carry no margin.
+equivalence:
+  profit_fraction: 0.05
+  coefficient: heat_transfer_cover

@@ -1,0 +1,161 @@
+[project]
+name = "context-conditioned-greenhouse-rl"
+version = "1.0.0"
+description = "Code, configurations and analysis that reproduce the paper 'Context-conditioned reinforcement learning for greenhouse climate control'."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    { name = "Gürkan Soykan", email = "gurkan.soykan@wur.nl" }
+]
+requires-python = ">=3.12"
+keywords = [
+    "greenhouse",
+    "reinforcement-learning",
+    "contextual-reinforcement-learning",
+    "model-predictive-control",
+    "domain-randomization",
+    "system-identification",
+    "lettuce",
+    "horticulture",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    # Every result in the paper was produced with this exact release; an exact pin keeps a newer
+    # environment from moving a number silently. uv.lock pins the rest of the stack.
+    "lettuce-greenhouse-gym[train,plot]==0.1.3",
+    "pandas>=3.0.6",
+    "pyyaml>=6.0.2",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+]
+
+[project.scripts]
+ccgrl = "ccgrl.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gsoykan/context-conditioned-greenhouse-rl"
+Repository = "https://github.com/gsoykan/context-conditioned-greenhouse-rl"
+Issues = "https://github.com/gsoykan/context-conditioned-greenhouse-rl/issues"
+
+[build-system]
+requires = ["uv_build>=0.11.30,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+# The numerical stack every result in the paper was computed with, as each training run recorded it
+# in its run.json. uv.lock resolves to exactly these versions; retraining on another stack runs, but
+# its numbers may differ in the last digits.
+constraint-dependencies = [
+    "casadi==3.8.0",
+    "gymnasium==1.3.0",
+    "numpy==2.5.3",
+    "stable-baselines3==2.9.0",
+    "torch==2.14.0",
+    # and the stack the paper's statistics, tables and figures were computed and drawn with
+    "matplotlib==3.11.1",
+    "pandas==3.0.6",
+    "scipy==1.18.1",
+    "seaborn==0.13.2",
+]
+
+[tool.uv.build-backend]
+module-name = "ccgrl"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.3.1",
+    "pre-commit>=4.6.0",
+    "pytest>=9.1.1",
+    "ruff>=0.15.22",
+]
+
+# --------- pytest --------- #
+[tool.pytest.ini_options]
+addopts = [
+    "--color=yes",
+    "--durations=10",
+    "--strict-markers",
+]
+testpaths = "tests/"
+
+# --------- mypy --------- #
+# Backs the `Typing :: Typed` classifier: the public annotations must hold. Run on Python >= 3.12:
+# NumPy's stubs use `type` statements.
+[tool.mypy]
+files = ["src/ccgrl"]
+mypy_path = "typings"  # a permissive stub for casadi, whose shipped stub mypy cannot parse
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+# PyYAML, SciPy, pandas and seaborn ship no type information; stable-baselines3 is imported by the
+# training code only.
+module = [
+    "pandas",
+    "scipy",
+    "scipy.*",
+    "seaborn",
+    "stable_baselines3",
+    "stable_baselines3.*",
+    "yaml",
+]
+ignore_missing_imports = true
+
+# --------- ruff --------- #
+# The rule set of lettuce-greenhouse-gym. A rule the project disagrees with is listed here with its
+# reason; the code carries no inline suppressions.
+[tool.ruff]
+target-version = "py312"
+line-length = 99
+
+[tool.ruff.lint]
+select = [
+    "E", # pycodestyle errors
+    "W", # pycodestyle warnings
+    "F", # pyflakes
+    "I", # isort
+    "N", # pep8-naming
+    "UP", # pyupgrade
+    "B", # flake8-bugbear
+    "S", # flake8-bandit
+    "A", # flake8-builtins
+    "C4", # flake8-comprehensions
+    "PIE", # flake8-pie
+    "PT", # flake8-pytest-style
+    "RSE", # flake8-raise
+    "RET", # flake8-return
+    "SIM", # flake8-simplify
+    "RUF", # Ruff-specific rules
+]
+ignore = [
+    "E501",   # line too long (handled by the formatter)
+    "N806",   # physics notation in locals: x, u, v, c as in van Henten's model
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]  # assert is how pytest checks
+
+[tool.ruff.lint.isort]
+known-first-party = ["ccgrl"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
