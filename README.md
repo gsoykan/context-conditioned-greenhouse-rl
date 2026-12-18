@@ -4,7 +4,8 @@ Code, configurations and results for the paper
 
 > Gürkan Soykan, Önder Babur, Qingzhi Liu, Bedir Tekinerdogan.
 > *Context-conditioned reinforcement learning for greenhouse climate control: When does
-> conditioning on physical coefficients help?* Manuscript in preparation.
+> conditioning on physical coefficients help?* Preprint,
+> [arXiv:2612.26788](https://arxiv.org/abs/2612.26788).
 
 Greenhouses differ in physical coefficients that stay nearly constant within a season, such as the
 heat-transfer coefficient of the cover. The paper asks for which coefficients a reinforcement
@@ -139,6 +140,10 @@ docs/             experiments, reproduction, design notes
 ## Citing
 
 Please cite the paper and, when you use the data or the trained policies, the dataset:
+
+> Soykan, G., Babur, Ö., Liu, Q., Tekinerdogan, B. (2026). Context-conditioned reinforcement
+> learning for greenhouse climate control: When does conditioning on physical coefficients help?
+> arXiv:2612.26788. https://doi.org/10.48550/arXiv.2612.26788
 
 > Soykan, G., Babur, Ö., Liu, Q., Tekinerdogan, B. (2026). Data and Model Checkpoints from:
 > Context-conditioned reinforcement learning for greenhouse climate control: When does

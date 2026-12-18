@@ -32,7 +32,10 @@ keywords:
 preferred-citation:
   type: article
   title: "Context-conditioned reinforcement learning for greenhouse climate control: When does conditioning on physical coefficients help?"
-  status: in-preparation
+  status: preprint
+  year: 2026
+  doi: "10.48550/arXiv.2612.26788"
+  url: "https://arxiv.org/abs/2612.26788"
   authors:
     - family-names: "Soykan"
       given-names: "Gürkan"
